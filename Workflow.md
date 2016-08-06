@@ -1,5 +1,3 @@
-#Build Structure
-
 ##Build
 Team 449 builds use a main robot code project containing the Robot.java file that depends on the 449 central repo. The way this works is a GradleRIO based build script in the main robot code project includes the 449 central repo as a compile time dependency. The 449 central repo is built with another gradle build script that builds as a regular, non-GradleRIO project that includes WPILib and other necessary libraries as compile time dependencies. If one was to use a library that was not a 449 central repo dependency, one could include it as a compile time dependency in the main robot code project.
 
