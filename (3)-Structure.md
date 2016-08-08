@@ -30,12 +30,12 @@
 
 Modules are ranked by dependence, where any module is the direct superclass of its submodule. All modules are based on the `Subsystem` WPILib class. This package structure is very convenient for code reuse and maintenance.
 
-The only items in a module's directory should be:
-* Module class (explained later in this wiki)
-* Module's map class (explained later in this wiki)
-* Commands directory
-   - Contains pertinent commands for the module
-* Components directory
-   - Contains pertinent hardware abstractions and utilities
+The only items in a module's directory should be the module class, the module's map class, the commands directory, and the components directory.
 
 The root module (supermodule) in any project is located at `/src/main/java/org/usfirst/frc/team449/robot/`. The root module is unique in that in main robot code projects, it contains a file other than the module class and map class: `Robot.java`. This class is the base class that contains the code that is run when the robot is enabled.
+
+## Code Structure
+* Module class: Class that directly accesses the necessary hardware
+* Module's map class: Class that contains the JSON constants map's template (as explained later in this wiki on the Map page)
+* Commands directory: Contains pertinent commands for the module; should not have any subdirectories
+* Components directory: Contains pertinent hardware abstractions and utilities; should not have any subdirectories
