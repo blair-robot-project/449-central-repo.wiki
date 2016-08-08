@@ -18,7 +18,7 @@ Module Structure:
    └── oi (map = OIMap.java)
 ```
 
-JSON Configuration File:
+JSON Configuration File (`cfg.json`):
 ```
 {
     "MechanismMap": {
@@ -32,15 +32,11 @@ JSON Configuration File:
 }
 ```
 
----
+# Example 2
 
 This shows the top level structure of the map and its components, however the map is obviously incomplete without the actual constants to be stored. A real map holds its constants in `"components"` blocks. Below is an example of a configuration file with example values and one of the module map classes. 
 
-# Example 2
-
-Map File:
-
-*ArmMap.java*
+Map File (`ArmMap.java`):
 ```
 public class ArmMap extends MechanismMap {
     public int armConstant1;
@@ -52,7 +48,7 @@ public class ArmMap extends MechanismMap {
 }
 ```
 
-JSON Configuration File:
+JSON Configuration File (`cfg.json`):
 ```
 {
     "components": {},
@@ -72,15 +68,11 @@ JSON Configuration File:
 }
 ```
 
----
+# Example 3
 
 The previous example shows how to add numbers and strings to the configuration file. One can also add more complex objects with static local inner classes in the map files as shown below. Note that the objects read into the static local inner classes do not contain `"components"` objects.
 
-# Example 3
-
-Map File
-
-*ArmMap.java*
+Map File (`ArmMap.java`):
 ```
 public class ArmMap extends MechanismMap {
     public int armConstant1;
@@ -102,7 +94,7 @@ public class ArmMap extends MechanismMap {
 }
 ```
 
-
+JSON Configuration File (`cfg.json`)
 ```
 {
     "components": {},
