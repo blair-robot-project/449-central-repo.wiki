@@ -18,7 +18,7 @@ Example Module Structure:
    └── oi (map = OIMap.java)
 ```
 
-Resulting JSON Structure
+Resulting JSON Structure:
 ```
 {
     "MechanismMap": {
@@ -32,7 +32,21 @@ Resulting JSON Structure
 }
 ```
 
-This shows the top level structure of the map and its components, however the map is obviously incomplete without the actual constants to be stored.
+---
+
+This shows the top level structure of the map and its components, however the map is obviously incomplete without the actual constants to be stored. A real map holds its constants in `"components"` blocks. Below is an example of a configuration file with example values and one of the module map classes. 
+
+# Example 2
+
+Example Map File:
+
+*ArmMap.java*
+```
+public class ArmMap extends MechanismMap {
+    public int armConstant1;
+    public int armConstant2;
+}
+```
 
 ```
 {
@@ -69,3 +83,5 @@ This shows the top level structure of the map and its components, however the ma
     }
 }
 ```
+
+---
