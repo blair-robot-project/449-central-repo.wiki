@@ -78,7 +78,9 @@ public class ArmMap extends MechanismMap {
     public int armConstant1;
     public int armConstant2;
 
-    public Motor motor;
+    public Motor motor1;
+    public Motor motor2;
+    public Motor motor3;
 
     public ArmMap(JSONObject json) {
         super(json);
@@ -103,8 +105,16 @@ JSON Configuration File (`cfg.json`)
             "components": {
                 "armConstant1": 1,
                 "armConstant2": 2
-                "motor": {
+                "motor1": {
                     "motorPort": 1,
+                    "inverted": false
+                }
+                "motor2": {
+                    "motorPort": 2,
+                    "inverted": false
+                }
+                "motor3": {
+                    "motorPort": 3,
                     "inverted": false
                 }
             }
