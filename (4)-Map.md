@@ -7,7 +7,7 @@ When code is deployed, two artifacts are sent over to the RoboRIO: `FRCUserProgr
 When `FRCUserProgram.jar` is run, the modules' map classes parse the configuration file in their constructors to assign values to their fields. The modules' map classes expect the configuration file structure to follow the module structure and the module map classes' field structure as shown in examples below.
 
 # Example 1
-Example Module Structure:
+Module Structure:
 ```
  └── robot                     
    ├── mechanism (map = MechanismMap.java)
@@ -18,7 +18,7 @@ Example Module Structure:
    └── oi (map = OIMap.java)
 ```
 
-Resulting JSON Structure:
+JSON Configuration File:
 ```
 {
     "MechanismMap": {
@@ -38,17 +38,71 @@ This shows the top level structure of the map and its components, however the ma
 
 # Example 2
 
-Example Map File:
+Map File:
 
 *ArmMap.java*
 ```
 public class ArmMap extends MechanismMap {
     public int armConstant1;
     public int armConstant2;
+
+    public ArmMap(JSONObject json) {
+        super(json);
+    }
 }
 ```
 
+JSON Configuration File:
 ```
+{
+    "components": {},
+    "MechanismMap": {
+        "ArmMap": {
+            "components": {
+                "armConstant1": 1,
+                "armConstant2": 2
+            }
+        },
+        "LegMap": { ... }
+        },
+        "components": {}
+    },
+    "DriveMap": { ... },
+    "OIMap": { ... }
+}
+```
+
+---
+
+The previous example shows how to add numbers and strings to the configuration file. One can also add more complex objects with static local inner classes in the map files as shown below. Note that the objects read into the static local inner classes do not contain `"components"` objects.
+
+# Example 3
+
+Map File
+
+*ArmMap.java*
+```
+public class ArmMap extends MechanismMap {
+    public int armConstant1;
+    public int armConstant2;
+
+    public Motor motor;
+
+    public ArmMap(JSONObject json) {
+        super(json);
+    }
+
+    public static class Motor() {
+        public int motorPort;
+        public boolean inverted;
+        public Motor(JSONObject json, String path, Class enclosing) {
+            super(json, path, enclosing);
+        }
+    }
+}
+```
+
+JSON Configuration File
 {
     "components": {},
     "MechanismMap": {
@@ -83,5 +137,25 @@ public class ArmMap extends MechanismMap {
     }
 }
 ```
-
----
+{
+    "components": {},
+    "MechanismMap": {
+        "ArmMap": {
+            "components": {
+                "armConstant1": 1,
+                "armConstant2": 2
+                "motor": {
+                    "motorPort": 1,
+                    "inverted": false
+                }
+            }
+        },
+        "LegMap": { ... }
+        },
+        "components": {}
+    },
+    "DriveMap": { ... },
+    "OIMap": { ... }
+    }
+}
+```
