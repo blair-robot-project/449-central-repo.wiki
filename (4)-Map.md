@@ -102,40 +102,7 @@ public class ArmMap extends MechanismMap {
 }
 ```
 
-JSON Configuration File
-{
-    "components": {},
-    "MechanismMap": {
-        "ArmMap": {
-            "components": {
-                "armConstant1": 1,
-                "armConstant2": 2
-            }
-        },
-        "LegMap": {
-            "components": {
-                "legString1": "foo",
-                "legString2": "bar"
-            }
-        },
-        "components": {}
-    },
-    "DriveMap": {
-        "BipedalMap": {
-            "components": {
-                "walkingSpeed": 1.23,
-                "motorPortNum": 0
-            }
-        }
-        "components": {}
-    },
-    "OIMap": {
-        "components": {
-            "buttonPort": 0,
-            "joystickPort": 1
-        }
-    }
-}
+
 ```
 {
     "components": {},
