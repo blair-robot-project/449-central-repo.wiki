@@ -1,5 +1,7 @@
 # Overview
-All of the constants in robot code are to be held in a JSON configuration file named `cfg.json`. Constants include port numbers, PID values, field distances, and more. The robot code accesses the configuration file at runtime.
+Robot code requires many constants (port numbers, PID values, field distances, etc.). For organizational purposes, 449 code stores all changeable parameters in a format that preserves the module structure.
+
+All changeable parameters in robot code are to be held in a JSON configuration file named `cfg.json`. Changeable parameters include port numbers, PID values, field distances, and more. The robot code accesses the configuration file at runtime.
 
 # Explanation
 When code is deployed, two artifacts are sent over to the RoboRIO: `FRCUserProgram.jar` and `cfg.json`.
