@@ -4,7 +4,7 @@ All of the constants in robot code are to be held in a JSON configuration file n
 # Explanation
 When code is deployed, two artifacts are sent over to the RoboRIO: `FRCUserProgram.jar` and `cfg.json`.
 
-When `FRCUserProgram.jar` is run, the modules' map classes parse the configuration file in their constructors to assign values to their fields. The modules' map classes expect the configuration file structure to follow the module structure and the module map classes' field structure as shown in examples below.
+When `FRCUserProgram.jar` is run, the modules' map classes parse the configuration file in their constructors to assign values to their fields. The modules' map classes expect the configuration file structure to follow the module structure and the module map classes' field structure as shown in examples below. If the configuration file is not in the format expected by the map's parser, `FRCUserProgram.jar` will crash.
 
 # Example 1
 Module Structure:
